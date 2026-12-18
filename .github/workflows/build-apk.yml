@@ -4,6 +4,7 @@ on:
   push:
     branches: [ main, master ]
     paths:
+      - 'CueFlowAndroid.zip'
       - 'app/**'
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
@@ -14,6 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip CueFlowAndroid.zip if present
+        run: |
+          if [ -f CueFlowAndroid.zip ]; then
+            unzip -o CueFlowAndroid.zip
+          fi
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
